@@ -1,0 +1,45 @@
+package com.example.bookmanagementsystem.Controller;
+
+import com.example.bookmanagementsystem.DTO.*;
+import com.example.bookmanagementsystem.Mapper.BookMapperDTO;
+import com.example.bookmanagementsystem.Service.BookService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+public class BookController {
+    @Autowired
+    BookService bookService;
+    @Autowired
+    private BwRnResponseDTO bwRnResponseDTO;
+
+    @PostMapping("/book")
+    public BookResponseDTO book(@RequestBody BookRequestDTO bookRequestDTO) {
+        return bookService.addBook(bookRequestDTO);
+    }
+
+    @PostMapping("/member")
+    public MemberResponseDTO member(@RequestBody MemberRequestDTO memberRequestDTO) {
+        return bookService.addMember(memberRequestDTO);
+    }
+
+    @GetMapping("/book/{id}")
+    public BookResponseDTO book(@PathVariable Integer id) {
+        return bookService.getBookById(id);
+    }
+
+    @GetMapping("/member/{id}")
+    public MemberResponseDTO member(@PathVariable Integer id) {
+        return bookService.getMemberById(id);
+    }
+
+    @PostMapping("/borrow/{bookId}/{memberId}")
+    public BwRnResponseDTO borrowBook(@PathVariable long bookId, @PathVariable long memberId) {
+        return bookService.borrowBook(bookId, memberId);
+    }
+
+    @PostMapping("/return/{bookId}/{memberId}")
+    public BwRnResponseDTO returnBook(@PathVariable long bookId, @PathVariable long memberId) {
+        return bookService.returnBook(bookId, memberId);
+    }
+}
